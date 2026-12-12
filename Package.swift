@@ -52,11 +52,11 @@ var blend2DCXXSettings: [CXXSetting] = [
     .headerSearchPath("../asmjit"),
     .define("NDEBUG", .when(configuration: .release)),
     .define("BL_BUILD_OPT_SSE2", .when(platforms: x86Platforms)),
-    //.define("BL_BUILD_OPT_SSE4_2", .when(platforms: x86Platforms)),
     .define("BL_BUILD_NO_STDCXX"),
     .define("BL_EMBED"),
     .define("BL_STATIC"),
     .define("ASMJIT_NO_LOGGING"),
+    .define("ASMJIT_STATIC"),
 ]
 blend2DCXXSettings.append(contentsOf: extraBlend2DFlags.map { .define($0) })
 
@@ -92,10 +92,12 @@ let package = Package(
     products: [
         .library(
             name: "SwiftBlend2D",
-            targets: ["SwiftBlend2D"]),
+            targets: ["SwiftBlend2D"]
+        ),
         .executable(
             name: "SwiftBlend2DSample",
-            targets: ["SwiftBlend2DSample"])
+            targets: ["SwiftBlend2DSample"]
+        )
     ],
     dependencies: dependencies,
     targets: [
