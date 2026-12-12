@@ -44,7 +44,7 @@ public class BLFontManager: BLBaseClass<BLFontManagerCore> {
 }
 
 extension BLFontManagerCore: CoreStructure {
-    public static var initializer = bl_font_manager_init
-    public static var assignWeak = bl_font_manager_assign_weak
-    public static var deinitializer = bl_font_manager_reset
+    public static let initializer = bl_font_manager_init
+    public static let assignWeak = bl_font_manager_assign_weak
+    public static let deinitializer = bl_font_manager_reset
 }

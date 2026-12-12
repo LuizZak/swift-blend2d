@@ -2,7 +2,7 @@ import blend2d
 
 public extension BLRuntimeBuildInfo {
     /// Gets the runtime build info for the underlying Blend2D build
-    static var current: BLRuntimeBuildInfo = {
+    static let current: BLRuntimeBuildInfo = {
         var info = BLRuntimeBuildInfo()
         bl_runtime_query_info(BLRuntimeInfoType.build, &info)
 

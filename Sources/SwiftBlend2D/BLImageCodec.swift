@@ -102,7 +102,7 @@ public final class BLImageCodec: BLBaseClass<BLImageCodecCore> {
 }
 
 extension BLImageCodec {
-    static var _builtInCodecs: [BLImageCodecCore] = {
+    static let _builtInCodecs: [BLImageCodecCore] = {
         let array = BLArray<BLImageCodecCore>()
 
         bl_image_codec_array_init_built_in_codecs(&array.object)
@@ -112,11 +112,11 @@ extension BLImageCodec {
 }
 
 public extension BLImageCodec {
-    static var builtInCodecs: [BLImageCodec] = {
+    static var builtInCodecs: [BLImageCodec] {
         _builtInCodecs.map { object in
             BLImageCodec(weakAssign: object)
         }
-    }()
+    }
 
     enum BuiltInImageCodec: String, CaseIterable {
         case bmp = "BMP"

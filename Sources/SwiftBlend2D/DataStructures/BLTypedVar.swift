@@ -28,9 +28,9 @@ class BLTypedVar<T: BLTypedVarElement>: BLVar {
 }
 
 protocol BLTypedVarElement {
-    typealias GetterFunc = (UnsafeRawPointer?, UnsafeMutablePointer<Self>?) -> BLResult
-    typealias InitializerFunc = (UnsafeMutableRawPointer?, Self) -> BLResult
-    typealias AssignFunc = (UnsafeMutableRawPointer?, Self) -> BLResult
+    typealias GetterFunc = @Sendable (UnsafeRawPointer?, UnsafeMutablePointer<Self>?) -> BLResult
+    typealias InitializerFunc = @Sendable (UnsafeMutableRawPointer?, Self) -> BLResult
+    typealias AssignFunc = @Sendable (UnsafeMutableRawPointer?, Self) -> BLResult
 
     static var objectType: BLObjectType { get }
 

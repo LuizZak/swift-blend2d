@@ -1,0 +1,4 @@
+module asmjit {
+    header "asmjit.h"
+    export *
+}

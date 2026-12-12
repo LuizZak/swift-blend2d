@@ -217,8 +217,8 @@ public enum TigerData {
 
     // Using a bit of trickery here because this giant flat array of float
     // literals kills the Swift compiler
-    
-    static var points: [Double] = [
+
+    static let points: [Double] = [
         10.0, 0.0, 1.0,
         1.0, 1.0, 1.0, 1.0, 1.0, 5.0, 85.25, 487.75, 85.25, 487.75,
         85.5742, 485.199, 84.25, 484.746, 83.7617, 485.242, 65.6641, 538.125, 43.2461, 535.746,

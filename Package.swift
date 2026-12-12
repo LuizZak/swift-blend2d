@@ -1,4 +1,4 @@
-// swift-tools-version:5.4
+// swift-tools-version:6.0
 
 import Foundation
 import PackageDescription
@@ -79,7 +79,7 @@ testTarget.dependencies.append(
     .product(name: "LibPNG", package: "swift-libpng")
 )
 dependencies.append(
-    .package(url: "https://github.com/LuizZak/swift-libpng.git", .branch("master"))
+    .package(url: "https://github.com/LuizZak/swift-libpng.git", branch: "master")
 )
 
 #endif
@@ -112,7 +112,6 @@ let package = Package(
             dependencies: ["TigerSample", "SwiftBlend2D", "blend2d"]),
         .target(
             name: "asmjit",
-            dependencies: [],
             publicHeadersPath: "include",
             cSettings: [
                 .headerSearchPath("."),
@@ -136,5 +135,6 @@ let package = Package(
         ),
         testTarget
     ],
-    cxxLanguageStandard: .cxx20
+    swiftLanguageModes: [.v6],
+    cxxLanguageStandard: .cxx20,
 )

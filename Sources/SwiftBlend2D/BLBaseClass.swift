@@ -7,19 +7,19 @@ public class BLBaseClass<T: CoreStructure> {
     /// The actual structure that this class backs.
     @usableFromInline
     final var object: T
-    
+
     @usableFromInline
     init() {
         object = T()
         _ = T.initializer(&object)
     }
-    
+
     @usableFromInline
     init(initializer: (UnsafeMutablePointer<T>?) throws -> BLResult) rethrows {
         object = T()
         try _ = initializer(&object)
     }
-    
+
     @usableFromInline
     init?(initializer: (UnsafeMutablePointer<T>?) -> BLResult?) {
         object = T()
@@ -27,7 +27,7 @@ public class BLBaseClass<T: CoreStructure> {
             return nil
         }
     }
-    
+
     /// Initializes a new base class by performing a weak assignment of an existing
     /// backing structure.
     ///
@@ -37,12 +37,12 @@ public class BLBaseClass<T: CoreStructure> {
     init(weakAssign object: T) {
         self.object = object
         _ = T.initializer(&self.object)
-        
+
         withUnsafePointer(to: object) { pointer -> Void in
             _ = T.assignWeak(&self.object, pointer)
         }
     }
-    
+
     /// Initializes a new base class by performing a strong assignment of an
     /// existing backing structure.
     ///
@@ -56,16 +56,16 @@ public class BLBaseClass<T: CoreStructure> {
     init(strongAssign object: T) {
         self.object = object
     }
-    
+
     deinit {
         deinitialize()
     }
-    
+
     /// Deinitializes the underlying structure.
     func deinitialize() {
         _ = T.deinitializer(&object)
     }
-    
+
     @inlinable
     func copy() -> BLBaseClass {
         BLBaseClass(weakAssign: object)
@@ -80,7 +80,7 @@ public class BLBaseClass<T: CoreStructure> {
 /// Blend2D.
 func emptyAssignWeak<T>(
     type: T.Type
-) -> (UnsafeMutablePointer<T>?, UnsafePointer<T>?) -> BLResult {
-    
+) -> @Sendable (UnsafeMutablePointer<T>?, UnsafePointer<T>?) -> BLResult {
+
     return { _, _ in BLResult(BL_SUCCESS.rawValue) }
 }
