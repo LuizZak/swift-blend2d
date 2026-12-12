@@ -170,7 +170,7 @@ public class BLFont: BLBaseClass<BLFontCore> {
     public func getGlyphOutlines(
         _ glyphId: UInt32,
         userMatrix: BLMatrix2D? = nil,
-        sink: (BLPath, BLGlyphOutlineSinkInfo) -> BLResult
+        sink: @convention(c) @escaping (BLPathCore, BLGlyphOutlineSinkInfo) -> BLResult
     ) -> BLPath {
 
         return withTemporaryPathSink(sink) { (sink, closure) in
@@ -197,7 +197,7 @@ public class BLFont: BLBaseClass<BLFontCore> {
     public func getGlyphRunOutlines(
         _ glyphRun: BLGlyphRun,
         userMatrix: BLMatrix2D? = nil,
-        sink: (BLPath, BLGlyphOutlineSinkInfo) -> BLResult
+        sink: @convention(c) @escaping (BLPathCore, BLGlyphOutlineSinkInfo) -> BLResult
     ) -> BLPath {
 
         return withTemporaryPathSink(sink) { (sink, closure) in
@@ -213,7 +213,7 @@ public class BLFont: BLBaseClass<BLFontCore> {
     }
 
     private func withTemporaryPathSink<T>(
-        _ original: (BLPath, BLGlyphOutlineSinkInfo) -> BLResult,
+        _ original: @convention(c) (BLPathCore, BLGlyphOutlineSinkInfo) -> BLResult,
         do closure: (@escaping BLPathSinkFunc, UnsafeMutableRawPointer) -> T
     ) -> T {
 
@@ -221,8 +221,8 @@ public class BLFont: BLBaseClass<BLFontCore> {
             guard let glyphSinkInfo = outline?.load(as: BLGlyphOutlineSinkInfo.self) else {
                 return BLResult(BL_SUCCESS.rawValue)
             }
-            let castSink = closure!.load(as: ((BLPath, BLGlyphOutlineSinkInfo) -> BLResult).self)
-            return castSink(BLPath(pointer: path!), glyphSinkInfo)
+            let castSink = closure!.load(as: ((BLPathCore, BLGlyphOutlineSinkInfo) -> BLResult).self)
+            return castSink(path!.pointee, glyphSinkInfo)
         }
 
         var original = original
